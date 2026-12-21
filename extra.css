@@ -1,0 +1,15 @@
+.axis{background:var(--paper);display:grid;place-items:center;font:bold calc(var(--unit)*.4) Arial}.axis.active{background:var(--high);color:white}
+.external #board{border:0}.external #board button{padding:0}.external #board button small:empty{display:none}
+#current{flex:1;cursor:pointer}#current em{font:14px Arial;display:block;margin-bottom:3px;color:var(--blue)}
+dialog.answer{width:min(650px,95%)}#answer{margin:14px auto;display:grid;max-width:min(55svh,100%);aspect-ratio:1;container-type:inline-size;background:var(--block);grid-template:repeat(var(--dim),1fr)/repeat(var(--dim),1fr)}
+#answer span{background:var(--cell);display:grid;place-items:center;font:bold calc(58cqw / var(--dim)) Arial;outline:1px solid var(--ink)}
+#answer.diamond{background:none}dialog .answers{font-size:16px;line-height:1.6;text-align:left}
+#board button:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+#board button:active{opacity:.8}.external .clue{grid-template-columns:46px 1fr}
+@media(max-width:430px){.actions{gap:4px}.actions button{padding:8px 9px;font-size:13px}dialog{padding:18px}.row .inline{gap:4px}}
+.menu h1{margin:0 0 36px}.illustration{display:block;width:100%;height:auto;max-width:390px;margin:auto}
+article{margin:32px auto}article p{font-size:1.15rem;line-height:1.65!important}
+.diagram{max-width:390px;margin:26px auto;aspect-ratio:1;display:grid;grid-template:repeat(13,1fr)/repeat(13,1fr);container-type:inline-size}
+.diagram span{outline:1px solid;display:grid;place-items:center;font:bold 5cqw Georgia}
+.diagram small{place-self:start;padding:2px;font:bold 2.7cqw Arial}
+@media(max-width:740px){.illustration{width:min(45vw,23svh,200px)}.menu h1{margin-bottom:18px}}
