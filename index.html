@@ -45,10 +45,13 @@ nav{padding:14px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}nav h2{fon
 @media(max-width:1030px){.game{grid-template-columns:1fr 1fr;gap:20px}section{grid-column:1/-1;grid-row:1;width:min(100%,510px);margin:auto}.index{grid-template-columns:repeat(8,1fr)}}
 @media(pointer:coarse),(max-width:1030px){#keys{display:block;text-align:center}#keys button{font:bold 16px Arial;width:9.2%;padding:12px 0;margin:.35%;background:var(--soft);border-radius:4px;touch-action:manipulation}#keys button:active{background:var(--blue);color:var(--paper)}}
 @media(max-width:740px){header,footer{letter-spacing:.05em;font-size:11px}header span,progress{display:none}footer{flex-wrap:wrap}.home{display:flex;flex-direction:column-reverse;justify-content:center;gap:22px;padding:24px 0}.menu{width:min(100%,410px)}.menu p{margin-bottom:16px}.menu button{font-size:15px;padding:15px 5px}.index{grid-template-columns:repeat(6,1fr)}.save{font-size:14px;flex-wrap:wrap}.page{margin:20px auto}.settings button{font-size:13px;padding:9px}.row strong{font-size:18px}nav{padding:8px 0;gap:5px}nav h2{font-size:20px}nav .actions{width:100%;justify-content:space-between;gap:2px}nav .actions button{font-size:13px;letter-spacing:0;padding:8px}.game{margin:12px 0;display:flex;flex-direction:column}section{order:-1}#bar{margin-top:12px;font-size:16px}#msg{margin:7px 0}#board small{font-size:calc(var(--unit)*.31)}}
+.index .bonus{border:2px solid var(--accent);background:var(--soft);padding:10px 8px}.index .bonus.started{border-bottom:4px solid var(--accent)}.index .bonus.solved{background:var(--good);color:var(--paper)}
+.year-stamp{grid-area:6/6/9/9;align-self:stretch;display:grid;place-items:center;pointer-events:none;font:bold clamp(16px,6cqw,36px) Georgia;letter-spacing:-.07em;color:var(--accent);background:var(--soft);border-radius:15%;z-index:0}
+.new-year-answer .year-stamp{font-size:clamp(12px,3vw,22px)}
 </style><link rel="stylesheet" href="extra.css">
 <header id=head></header><div id=app></div><footer id=foot></footer>
 <dialog id=modal></dialog>
-<script src="puzzles.js"></script><script src="model.js"></script><script src="history.js"></script><script src="app.js"></script>
+<script src="puzzles.js"></script><script src="model.js?v=0.2.2"></script><script src="history.js"></script><script src="app.js?v=0.2.2"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9d9104cbb1cb4f1a93ffa1e0dade2a8f"}'></script>
 <!-- End Cloudflare Web Analytics -->
