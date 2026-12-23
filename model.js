@@ -64,7 +64,29 @@ const greekClues=`Τι χαίρονται όσοι αναζητούν ευκαι
 Ανταλλάσσοντας
 Βυθισμένος στη λάσπη
 Αγόρι`.split('\n')
+
+// Historical New Year edition, 28 December 1913. Reconstructed from the
+// diagram and clues reproduced in The Journal of Wordplay 7, p. 34.
+// https://www.journalofwordplay.com/TJoW7.pdf#page=34
+const BONUS='new-year-1914', bonusRows=["######Y######","#####NEW#####","####BOARS####","###TARRING###","##GRID#TALK##","#PIEL###GIRD#","GIRL#####SARD","#ELLS###STAY#","##SILO#REEL##","###SIXTEEN###","####TERNS####","#####NIT#####","######P######"], bonusPos=[0,...[30,34,42,48,54,57,59,62,66,69,73,76,78,81,87,90,92,95,99,102,106,109,111,114,120,123,126,134,138,148,150,162]];
+bonusPos.N=18;bonusPos.W=20;
+const bonusClues=[[["1-2","Wild animals","Άγρια ζώα"],["3-4","Coating with tar","Επάλειψη με πίσσα"],["5-6","A grating","Σχάρα"],["7-8","Conversation","Συζήτηση"],["9-10","An iron wedge (old Scots word)","Σιδερένια σφήνα (παλιά σκωτσέζικη λέξη)"],["11-12","To bind","Δένω, σφίγγω"],["13-14","A young woman","Νεαρή γυναίκα"],["15-16","Used as a gem","Λίθος που χρησιμοποιείται ως κόσμημα"],["17-18","Two lengths of 45 inches","Δύο μονάδες μήκους των 45 ιντσών"],["19-20","To remain","Παραμένω"],["21-22","A food storage chamber","Χώρος αποθήκευσης τροφίμων"],["23-24","To stagger","Παραπατώ"],["25-27","A number","Ένας αριθμός"],["28-29","Gull-like birds","Πουλιά που μοιάζουν με γλάρους"],["30-31","An insect's egg","Αυγό εντόμου"]],[["1-10","Security for release","Εγγύηση για αποφυλάκιση"],["3-25","A lattice","Δικτυωτό πλέγμα"],["5-21","Young women","Νεαρές γυναίκες"],["9-17","Good to eat","Κάτι νόστιμο που τρώγεται"],["18-28","To cut lengthwise","Σχίζω κατά μήκος"],["N-6","German for north","Ο βορράς στα γερμανικά"],["22-30","Cattle","Βοοειδή"],["26-32","A journey","Ταξίδι"],["W-7","A summons","Έγγραφη δικαστική κλήση"],["23-31","Torn","Σκισμένο"],["2-11","A hidden obstacle","Κρυφό εμπόδιο"],["19-29","Perceives","Αντιλαμβάνεται με την όραση"],["4-27","To sparkle","Λάμπω, αστράφτω"],["8-24","Traditional southern African enclosure","Παραδοσιακός περίβολος της νότιας Αφρικής"],["12-20","Not wet","Όχι βρεγμένο"]]];
+const isHistoric=n=>n===1||n===BONUS;
+const isFixed=(n,k)=>n===1?k>=18&&k<=20:n===BONUS&&[6,18,19,20,32,45].includes(Number(k));
+const usesGreek=(n,lang,original)=>!!lang&&!original&&n!==BONUS;
+function newYearPuzzle(lang){
+let grid={},labels={},entries=[],size=13;
+for(let [i,c] of [...bonusRows.join('')].entries())if(c!=='#')grid[i]=c;
+bonusPos.forEach((k,i)=>{if(i)labels[k]=i});
+bonusClues.forEach((clues,d)=>clues.forEach(([id,en,el])=>{
+let [a,b]=id.split('-'),step=d?13:1,start=bonusPos[a],end=bonusPos[b];
+let path=Array.from({length:(end-start)/step+1},(_,j)=>start+j*step);
+entries.push({id:id.replace('-','–'),hint:lang?el:en,path,d});
+}));return {grid,labels,entries,size};
+}
+
 function puzzle(num,l){
+if(num===BONUS)return newYearPuzzle(l);
 let grid={},labels={},entries=[],size=13
 if(num===1){
 for(let [i,c] of [...solution].entries())if(c!==' ')grid[i]=c
@@ -121,7 +143,7 @@ e.path.forEach((k,j)=>{if(p.grid[k]&&p.grid[k]!==word[j])throw Error('cross');p.
 return p}
 function layout(n,lang,o,style=0){
 let p=edition(n,lang,o)
-p.external=n!==1&&(style===0?!!lang:style===2)
+p.external=!isHistoric(n)&&(style===0?!!lang:style===2)
 if(p.external){
 p.labels={}
 let groups={}
